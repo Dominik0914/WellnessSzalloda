@@ -20,21 +20,23 @@ namespace WellnessSzalloda
             SzobaTipus = adatok[1];
             EjszakakSzama = int.Parse(adatok[2]);
             VendegekSzama = int.Parse(adatok[3]);
+            WellnessCsomag = bool.Parse(adatok[4]);
         }
         public int FizetendoOsszeg()
         {
             int szobadij=0;
             if(SzobaTipus=="STANDARD")
             {
-                szobadij = 22000;
+                szobadij += 22000*EjszakakSzama;
             }
             else
             {
-                szobadij = 38000;
+                szobadij += 38000*EjszakakSzama;
             }
+
             if (WellnessCsomag)
             {
-                szobadij +=4500*EjszakakSzama+4500*VendegekSzama;
+                szobadij +=EjszakakSzama*VendegekSzama*4500;
             }
             if (EjszakakSzama > 5)
             {
