@@ -18,3 +18,12 @@ var leg = jelen.MaxBy(a => a.FizetendoOsszeg());
 Console.WriteLine($"Legtöbbet fizető vendég: {leg.VendegNev}({leg.FizetendoOsszeg()} Ft)");
 Console.WriteLine($"Wellness csomagos foglalások száma: {jelen.Count(a=>a.WellnessCsomag)} db");
 Console.WriteLine("\nLAKOSZTALY foglalások:");
+foreach (var sor in jelen)
+{
+    if (sor.SzobaTipus=="LAKOSZTÁLY")
+    {
+        Console.WriteLine($"{sor.VendegNev}({sor.EjszakakSzama} éjszaka)");
+    }
+}
+Console.WriteLine("\nEldöntés:");
+Console.WriteLine($"Volt 200 000 Ft feletti foglalás: {(jelen.Max(a=>a.FizetendoOsszeg()<=200000) ? "igen" : "nem")}");
